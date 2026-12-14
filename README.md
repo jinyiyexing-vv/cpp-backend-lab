@@ -8,23 +8,34 @@
 
 ## 你现在只需要做两件事
 
-### 第 1 件：装 Linux（可选，但强烈建议）
+### 第 1 件：Linux（已经装好了）
 
-Windows 上写后端是“半残废”，真正上班的环境是 Linux。装好之后你就有一个真正的 Ubuntu 可以用。
+你电脑里现在有一个真正的 **Ubuntu 26.04**，跟着 Windows 一起开，不用另外装系统、不用重启。
 
-1. 打开文件夹 `E:\dev\_setup`；
-2. 双击 **`step1-装Linux-双击我.cmd`** → 弹窗点【是】；
-3. **重启电脑**；
-4. 回来双击 **`step2-重启后-双击我.cmd`** → 弹窗点【是】；
-5. 窗口里会让你输入一行 `wsl --install -d Ubuntu`，回车，等它装完，设一个用户名密码（记住）。
+**怎么进去：**
 
-> 不想装也行，你现在这套 Windows 环境已经能写 C++、能调试，只是后面讲 Linux 那些章节会隔一层。**建议寒假前弄完。**
+- 开始菜单搜 **Ubuntu**，点开就是一个黑色终端窗口；
+- 或者在 VS Code 里装 **WSL** 扩展，点左下角绿色角标 → **连接到 WSL**，就能在 VS Code 里直接编辑 Linux 里的文件。
 
-### 第 2 件：把代码传到 GitHub
+**账号密码：**
 
-代码现在只在你电脑上。传到 GitHub，换电脑不丢，以后面试也能给链接。
+| 项目 | 值 |
+| --- | --- |
+| 用户名 | `dev` |
+| 密码 | `dev123`（在 Linux 里敲 `passwd` 可以改） |
 
-这个需要你告诉我：**GitHub 上建好的仓库地址**（或者给我一个有 `repo` 权限的 token，我直接帮你建）。没有的话，去 github.com 点右上角 ➕ → New repository，名字填 `cpp-backend-lab`，**什么都别勾**，点 Create。然后把地址发我。
+**两个系统怎么互相看文件：**
+
+- Windows 的 `E:\dev\cpp-backend-lab` 在 Linux 里是 `/mnt/e/dev/cpp-backend-lab`；
+- Linux 的家目录 `/home/dev` 在 Windows 里是 `\\wsl.localhost\Ubuntu\home\dev`。
+
+里面已经预装了：gcc 15.2 / g++ / gdb 17.1 / cmake 4.2 / ninja / git，软件源已换成华为云镜像（装包很快）。
+
+### 第 2 件：代码已经传到 GitHub（已完成）
+
+仓库地址：**https://github.com/jinyiyexing-vv/cpp-backend-lab**（公开）
+
+以后想同步，在 `E:\dev\cpp-backend-lab` 里双击 `tools\push.cmd`（我加的小脚本），或者直接跟我说“帮我推一下”。
 
 ---
 
@@ -94,3 +105,7 @@ E:\dev\cpp-backend-lab\
 g++ 16.2.0 · gdb 18.1 · cmake 4.5.1 · ninja 1.13.2 · git 2.55.0 · VS Code 1.150.0 便携版
 MSYS2 位于 `E:\dev\msys64`（UCRT64 环境，pacman 已换清华源），VS Code 用户数据在 `E:\dev\vscode-data`，
 通过 `C:\Users\13621\.vscode` 的目录联接挂接。详细配置见 `tools\bashrc.extra` 与 `C:\Users\13621\.config\gdb\gdbinit`。
+
+**Linux 部分**：WSL 3.0.1 + Ubuntu 26.04.1 LTS（内核 6.18），用户 `dev`（sudo 权限），`/etc/wsl.conf` 已设默认用户并开启 systemd；
+apt 源指向 `https://mirrors.huaweicloud.com/ubuntu`；已装 gcc 15.2.0 / gdb 17.1 / cmake 4.2.3 / git 2.53.0 / ninja / vim。
+系统盘位置：`C:\Users\13621\AppData\Local\wsl\{2c82601a-950c-4eb6-b6bd-b8e18201f37c}\ext4.vhdx`（后续可移到 E 盘）
