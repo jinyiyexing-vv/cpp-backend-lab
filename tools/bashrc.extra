@@ -1,0 +1,17 @@
+# ===== cpp-backend-lab 定制（由环境搭建脚本自动追加）=====
+export LANG=zh_CN.UTF-8
+export LC_ALL=zh_CN.UTF-8
+
+alias ll='ls -alF --color=auto'
+alias la='ls -A --color=auto'
+alias g='git'
+alias lab='cd /e/dev/cpp-backend-lab'
+alias mk='cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug'
+alias bd='cmake --build build'
+
+PS1='\[\e[32m\]\u@ucrt64\[\e[0m\] \[\e[36m\]\w\[\e[0m\] $ '
+
+# 新终端默认进入实验目录
+if [ -d /e/dev/cpp-backend-lab ] && [ "$PWD" = "$HOME" ]; then
+    cd /e/dev/cpp-backend-lab
+fi
