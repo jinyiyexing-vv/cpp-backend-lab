@@ -108,4 +108,4 @@ MSYS2 位于 `E:\dev\msys64`（UCRT64 环境，pacman 已换清华源），VS Co
 
 **Linux 部分**：WSL 3.0.1 + Ubuntu 26.04.1 LTS（内核 6.18），用户 `dev`（sudo 权限），`/etc/wsl.conf` 已设默认用户并开启 systemd；
 apt 源指向 `https://mirrors.huaweicloud.com/ubuntu`；已装 gcc 15.2.0 / gdb 17.1 / cmake 4.2.3 / git 2.53.0 / ninja / vim。
-系统盘位置：`C:\Users\13621\AppData\Local\wsl\{2c82601a-950c-4eb6-b6bd-b8e18201f37c}\ext4.vhdx`（后续可移到 E 盘）
+系统位置：`E:\dev\WSL\Ubuntu`（已从 C 盘搬到 E 盘，C 盘腾出 2.3GB）
